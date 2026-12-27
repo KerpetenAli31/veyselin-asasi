@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<g fill="none" stroke="#e6be77" stroke-width="8"><path d="M65 63A77 77 0 0 0 103 178M191 63A77 77 0 0 1 153 178M85 44Q128 14 171 44"/><path d="M128 68L152 104 128 140 104 104Z M128 140V232M112 184H144" stroke-width="10"/><path d="M62 104H86M170 104H194M128 6V51" stroke-width="5"/></g><g fill="#f4d899"><circle cx="128" cy="29" r="13"/><circle cx="63" cy="148" r="13"/><circle cx="193" cy="148" r="13"/><path d="M128 209L138 229 128 248 118 229Z"/></g></svg>

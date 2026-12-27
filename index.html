@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Veysel'in Asası</title>
+		<title>Veysel’in Asası · v0.5</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -90,30 +90,59 @@ body {
 	z-index: 1;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/svg+xml" href="asa.svg" />
+<link rel="apple-touch-icon" href="asa.svg"/>
 <style>body{margin:0;background:#090b0f;overflow:hidden;}</style>
-	</head>
+	<style>#status{visibility:visible;background:#0e1d1c;color:#eed49c;font:16px Georgia,serif;letter-spacing:.19em}#status-splash.show-image--false{display:block;position:static;width:115px;height:115px;margin:0 0 1em}#status-progress{position:static;margin:30px auto;width:240px;height:5px;accent-color:#ddbe84}</style><!-- Godot Engine 4.8 | https://godotengine.org/license/ | Cormorant Garamond | OFL.txt --></head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			Tarayıcınız WebGL 2 desteklemelidir.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			JavaScript etkin olmalıdır.
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="asa.svg" alt="">
+			<span>YILDIZ HANI &nbsp; / &nbsp; v0.5</span><progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16979756,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+// Static distribution. A stable file name inside Godot, immutable chunks on Pages.
+(() => {
+ const chunks = [["game/va-17087d674f81.bin",2250000],["game/va-b1a32f3f707e.bin",2250000],["game/va-4c8ba78278eb.bin",2250000],["game/va-d624a46df23f.bin",2250000],["game/va-af41c1c993f3.bin",2250000],["game/va-98b271ac1f92.bin",2250000],["game/va-7fa3117e5e46.bin",2250000],["game/va-9e1f173cfae1.bin",2250000],["game/va-7927716f3876.bin",77028]];
+ const fetchNative = window.fetch.bind(window);
+ const target = new URL('index.pck',document.baseURI).href;
+ window.fetch = async (resource, opts) => {
+   if (new URL(resource.url || resource,document.baseURI).href !== target) return fetchNative(resource,opts);
+   const parts = new Array(chunks.length);
+   let next = 0, ready = 0;
+   const text = document.querySelector('#status span');
+   async function worker(){
+     while(next < chunks.length){
+       const i=next++, [url,n]=chunks[i];
+       const response = await fetchNative(url,{credentials:'same-origin'});
+       if (!response.ok) throw Error('Oyun verisi yüklenemedi. Sayfayı yenileyin. ('+response.status+')');
+       const bytes=await response.arrayBuffer();
+       if(bytes.byteLength!==n) throw Error('Eksik oyun verisi. Sayfayı yenileyin.');
+       parts[i]=bytes;
+       if(text) text.textContent='YILDIZ HANI    /    '+(++ready)+' · '+chunks.length;
+     }
+   }
+   await Promise.all([worker(),worker(),worker(),worker()]);
+   if(text) text.textContent='YILDIZ HANI    /    v0.5';
+   const data=new Blob(parts,{type:'application/octet-stream'});
+   return new Response(data,{headers:{'Content-Type':data.type,'Content-Length':String(data.size)}});
+ };
+})();
+</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18077028,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
+document.getElementById("canvas").addEventListener("contextmenu",e=>e.preventDefault()); const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
@@ -156,7 +185,7 @@ const engine = new Engine(GODOT_CONFIG);
 		} else if (typeof err === 'string') {
 			setStatusNotice(err);
 		} else {
-			setStatusNotice('An unknown error occurred.');
+			setStatusNotice('Yıldız Hanı yüklenemedi.');
 		}
 		setStatusMode('notice');
 		initializing = false;
@@ -194,7 +223,7 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		} else {
 			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			const missingMsg = 'Oyun açılamadı. Tarayıcıda şu özellikler eksik.\n';
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
 	} else {
