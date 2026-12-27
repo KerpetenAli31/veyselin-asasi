@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Veysel’in Asası · v0.5</title>
+		<title>Veysel’in Asası · v0.5.1</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -105,14 +105,14 @@ body {
 
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="asa.svg" alt="">
-			<span>YILDIZ HANI &nbsp; / &nbsp; v0.5</span><progress id="status-progress"></progress>
+			<span>YILDIZ HANI &nbsp; / &nbsp; v0.5.1</span><progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
 		<script>
 // Static distribution. A stable file name inside Godot, immutable chunks on Pages.
 (() => {
- const chunks = [["game/va-17087d674f81.bin",2250000],["game/va-b1a32f3f707e.bin",2250000],["game/va-4c8ba78278eb.bin",2250000],["game/va-d624a46df23f.bin",2250000],["game/va-af41c1c993f3.bin",2250000],["game/va-98b271ac1f92.bin",2250000],["game/va-7fa3117e5e46.bin",2250000],["game/va-9e1f173cfae1.bin",2250000],["game/va-7927716f3876.bin",77028]];
+ const chunks = [["game/va-1ff1264d648c.bin",2250000],["game/va-b1a32f3f707e.bin",2250000],["game/va-4c8ba78278eb.bin",2250000],["game/va-d624a46df23f.bin",2250000],["game/va-af41c1c993f3.bin",2250000],["game/va-98b271ac1f92.bin",2250000],["game/va-7fa3117e5e46.bin",2250000],["game/va-2d54f50f4a72.bin",2250000],["game/va-3a14a74be7ca.bin",316848]];
  const fetchNative = window.fetch.bind(window);
  const target = new URL('index.pck',document.baseURI).href;
  window.fetch = async (resource, opts) => {
@@ -132,7 +132,7 @@ body {
      }
    }
    await Promise.all([worker(),worker(),worker(),worker()]);
-   if(text) text.textContent='YILDIZ HANI    /    v0.5';
+   if(text) text.textContent='YILDIZ HANI    /    v0.5.1';
    const data=new Blob(parts,{type:'application/octet-stream'});
    return new Response(data,{headers:{'Content-Type':data.type,'Content-Length':String(data.size)}});
  };
@@ -140,7 +140,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18077028,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18316848,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 document.getElementById("canvas").addEventListener("contextmenu",e=>e.preventDefault()); const engine = new Engine(GODOT_CONFIG);
 
@@ -246,4 +246,3 @@ document.getElementById("canvas").addEventListener("contextmenu",e=>e.preventDef
 		</script>
 	</body>
 </html>
-
